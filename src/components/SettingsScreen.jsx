@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useGame } from '../state/GameContext.jsx';
 import ConfirmModal from './ConfirmModal.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
@@ -8,14 +8,17 @@ import { levelFromXp } from '../lib/gameMath.js';
 import Icon from './Icon.jsx';
 
 function Toggle({ checked, onChange, label, hint }) {
+  const id = useId();
   return (
     <div className="settings-row">
       <div>
-        <div className="settings-label">{label}</div>
-        {hint && <div className="settings-hint dim">{hint}</div>}
+        <div id={id} className="settings-label">{label}</div>
+        {hint && <div id={id + '-hint'} className="settings-hint dim">{hint}</div>}
       </div>
       <button
         role="switch"
+        aria-labelledby={id}
+        aria-describedby={hint ? id + '-hint' : undefined}
         aria-checked={checked}
         className={`switch ${checked ? 'on' : ''}`}
         onClick={() => onChange(!checked)}
